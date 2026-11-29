@@ -50,6 +50,7 @@ websitegesprek.nl  vast blok (venster/blok-websitegesprek.html), laadt niets tot
    23 u 50 min, opruimen elke 5 minuten, SQLite met `secure_delete`.
 4. Prijzen in `src/config.mjs` controleren bij elke modelwissel (Haiku 5.5: $0,10/$0,50 per miljoen tokens tot 100.000
    tokens; x1,1 voor inference geo "us").
+5. Het vraagvenster heet `#wg-vraag-venster` en staat rechtstreeks in `document.body` (geen iframe, geen shadow DOM); de knop op de site heet `#wg-vraag-knop`. Op die twee namen rust het vangnet van de OpenAI-meting op websitegesprek.nl; de test `test/pixel-659.test.mjs` faalt als ze veranderen. Wijzig je dit, pas dan ook site/footer/openai-pixel-659.js (besluit 659, V14) aan en vervang de fixture.
 
 ## Wijzigingen
 
