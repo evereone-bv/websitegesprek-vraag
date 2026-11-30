@@ -24,9 +24,18 @@ function laadVensterMetPagina() {
     return e;
   };
   const body = el('body');
+  // Zoals op de echte site (CC1, Review 29 nov): het WhatsApp-blok details.wg-zweef met daarin #wg-vraag-blok staat in body en is
+  // te vinden met querySelector en getElementById. Zo valt een 'zoek een element, anders body' niet ongemerkt terug op body.
+  const zweef = el('details'); zweef.attrs.class = 'wg-zweef';
+  const blok = el('div'); blok.attrs.id = 'wg-vraag-blok';
+  zweef.appendChild(blok); body.appendChild(zweef);
   const ctx = {
     window: {}, navigator: { language: 'nl-NL' }, location: { href: 'https://websitegesprek.nl/', search: '' },
-    document: { createElement: el, createTextNode: () => ({}), querySelector: () => null, getElementById: () => null, head: el('head'), body },
+    document: {
+      createElement: el, createTextNode: () => ({}), head: el('head'), body,
+      querySelector: (s) => (s === 'details.wg-zweef' ? zweef : null),
+      getElementById: (i) => (i === 'wg-vraag-blok' ? blok : null),
+    },
     sessionStorage: { getItem: () => null, setItem() {} },
     fetch: () => Promise.reject(new Error('geen netwerk in de test')), AbortController, setTimeout, clearTimeout,
     encodeURIComponent, unescape, Math, JSON, URL, String, Array, Promise,
